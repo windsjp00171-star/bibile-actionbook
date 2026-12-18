@@ -291,14 +291,16 @@ body {
 
 /* 教學導覽：右下角浮動鈕（？） */
 .tour-fab {
-  position: fixed; right: 16px; bottom: 18px; z-index: 1000;
-  display: inline-flex; align-items: center; gap: 8px;
+  position: fixed; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 1000;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   background: var(--poche); color: #fff;
-  border: none; border-radius: 999px; padding: 12px 20px 12px 16px;
-  font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer;
-  box-shadow: 0 6px 22px rgba(20,23,26,.35);
-  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  border: none; border-radius: 999px; width: 44px; height: 44px; padding: 0;
+  font-size: 15px; font-weight: 700; font-family: inherit; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(20,23,26,.3);
+  opacity: .78; transition: opacity .15s;
 }
+.tour-fab:hover, .tour-fab:focus-visible, .tour-fab.pulse { opacity: 1; }
+.tour-fab .tour-fab-label { display: none; }
 .tour-fab:active { transform: scale(.96); }
 .tour-fab .tour-fab-q {
   display: inline-flex; align-items: center; justify-content: center;
@@ -344,8 +346,8 @@ body {
 .font-ctrl {
   display: none;
   position: fixed;
-  bottom: calc(20px + env(safe-area-inset-bottom));
-  right: 16px;
+  bottom: calc(68px + env(safe-area-inset-bottom));
+  right: 12px;
   z-index: 200;
   gap: 2px;
   background: var(--poche);
